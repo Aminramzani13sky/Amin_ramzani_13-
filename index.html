@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AZ Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+background:#000;font-family:Vazirmatn,Tahoma,system-ui,sans-serif;color:#fff}
+.card{width:100%;max-width:380px;text-align:center;padding:44px 26px 30px;border-radius:28px;
+background:linear-gradient(165deg,#05070a 35%,#063a52 75%,#0077a8);
+border:1px solid #0d5574;box-shadow:0 0 60px rgba(0,119,168,.35)}
+.logo{width:112px;height:112px;margin:0 auto 20px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+border:2px solid #29b6e8;background:#000;font:700 42px Georgia,serif;letter-spacing:2px}
+h1{font:600 30px Georgia,serif;letter-spacing:3px}
+.tag{font:italic 16px Georgia,serif;color:#8fd8f5;margin:10px 0 30px}
+a,button{display:block;width:100%;margin-top:14px;padding:15px;border-radius:14px;font:inherit;font-size:16px;
+color:#fff;text-decoration:none;cursor:pointer;background:rgba(0,0,0,.45);border:1px solid #1b8fbd}
+a:active,button:active{background:#0077a8}
+button{background:#29b6e8;color:#00131d;border:0;font-weight:700}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="logo" dir="ltr">AZ</div>
+  <h1 dir="ltr">AZ Studio</h1>
+  <p class="tag" dir="ltr">Moment into Memories</p>
+  <a id="call">📞 تماس</a>
+  <a id="ig" target="_blank" rel="noopener">📸 اینستاگرام</a>
+  <a id="tg" target="_blank" rel="noopener" hidden>✈️ تلگرام</a>
+  <a id="web" target="_blank" rel="noopener" hidden>🌐 وب‌سایت</a>
+  <button id="save">ذخیره در مخاطبین</button>
+</main>
+<script>
+// اطلاعات کارت: تلگرام و وب‌سایت را بین کوتیشن‌ها بنویسید
+const PHONE     = "09113401206";
+const INSTAGRAM = "https://www.instagram.com/amin_ramzani_13";
+const TELEGRAM  = "https://t.me/A13ramzi"; // مثال: "https://t.me/yourid"
+const WEBSITE   = "";   // مثال: "https://yoursite.com"
+
+const intl = "+98" + PHONE.slice(1);
+const $ = id => document.getElementById(id);
+$("call").href = "tel:" + intl;
+[["ig",INSTAGRAM],["tg",TELEGRAM],["web",WEBSITE]].forEach(([id,url])=>{
+  if(url){ $(id).href = url; $(id).hidden = false; }
+});
+$("save").onclick = () => {
+  const v = ["BEGIN:VCARD","VERSION:3.0","N:;AZ Studio;;;","FN:AZ Studio","TEL;TYPE=CELL:"+intl,
+    "URL:"+(WEBSITE||INSTAGRAM),"END:VCARD"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([v],{type:"text/vcard"}));
+  a.download = "AZ Studio.vcf";
+  document.body.appendChild(a); a.click(); a.remove();
+};
+</script>
+</body>
+</html>
